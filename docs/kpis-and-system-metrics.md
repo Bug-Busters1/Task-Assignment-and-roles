@@ -22,4 +22,4 @@
 | **Time Saved in Triage** | Manual Triage Time - Automated Triage Time | $\ge 50\%$ توفير بالوقت |
 
 ---
-[⬅️ العودة إلى الصفحة الرئيسية](../README.md) | الملفات ذات الصلة: [الأدوار والمسؤوليات](./roles-and-responsibilities.md)
+[⬅️ العودة إلى الصفحة الرئيسية](../README.md) | الملفات ذات الصلة: [الأدوار والمسؤوليات](./roles-and-responsibilities-ar.md)

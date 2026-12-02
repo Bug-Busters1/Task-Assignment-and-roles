@@ -11,6 +11,6 @@
 ---
 
 ## Navigation
-- [Back to Main README](../README.md)
-- [View Roles and Responsibilities](./roles-and-responsibilities.md)
-- [View Team Architecture & RACI Matrix](./team-architecture.md)
+- [Back to Main README](./README.md)
+- [View Roles and Responsibilities](./roles_and_responsibilities.md)
+- [View Team Architecture & RACI Matrix](./team_architecture_and_raci.md)

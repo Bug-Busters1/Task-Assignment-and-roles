@@ -9,9 +9,8 @@ Welcome to the technical documentation module covering the **UI/UX Prototype**, 
 ## 📑 Documentation Navigation
 Please use the following links to access the detailed technical documentation files:
 
-* 🎨 [UI/UX Prototype Architecture & Interactive Flows](./docs/ui-ux-prototype.md)
-* 🔌 [Comprehensive API Documentation (REST & AI Inference)](./docs/api-documentation.md)
-* ⚙️ [End-to-End System Integration & Architecture Flow](./docs/system-integration.md)
+* 🎨 [UI/UX Prototype Architecture & Interactive Flows](./ui-ux-prototype.md)
+* 🔌 [Comprehensive API Documentation (REST & AI Inference)](./api-documentation.md)
 
 ---
 *Maintained by the Project Development Team | Bug Busters1*

@@ -1,21 +1,22 @@
 # Project Documentation Hub
 
-Welcome to the official documentation repository for our automated software testing and AI bug-triage project. This repository serves as the central hub for our architectural designs, team responsibilities, and project workflows.
+Documentation repository for the **QA Assistant System & Smart AI-Powered Bug Triage**, Team Bug Busters1, DEPI Software Tester track (ONL5_SWD6_S1), academic year 2026-2027.
 
-## Overview
+## Documents
 
-This project integrates advanced Natural Language Processing (NLP) models with a robust backend and an intuitive frontend dashboard to automate software bug categorization, priority prediction, duplicate detection, and comprehensive quality assurance testing.
-
-## Table of Contents
-- [Roles and Responsibilities](./roles_and_responsibilities.md)
-- [Team Synergy & Architecture Matrix](./team_architecture_and_raci.md)
-- [Jury Pitch & Presentation Tips](./jury_pitch_tips.md)
-## Quick Navigation
-
-| Document | Description |
+| Document | What it holds |
 | :--- | :--- |
-| [Roles and Responsibilities](./roles_and_responsibilities.md) | Detailed team member profiles, core responsibilities, and deliverables. |
-| [Team Synergy & Architecture](./team_architecture_and_raci.md) | Structural hierarchy chart and RACI matrix defining task ownership. |
-| [Jury Pitch Tips](./jury_pitch_tips.md) | Strategic guidelines and talking points for the final jury presentation. |
+| [Roles and Responsibilities](./roles_and_responsibilities.md) | Each member's role, focus area, responsibilities and deliverables. |
+| [Team Architecture and RACI](./team_architecture_and_raci.md) | Team hierarchy and the RACI matrix for each phase. |
+| [User Stories](./User%20Stories.docx) | User stories and acceptance criteria, by persona. |
+| [Technical overview](./docs/technical-overview.md) | API, integration and UI/UX prototype overview. |
+| [UI/UX prototype](./docs/ui-ux-prototype.md) | Screens, design tokens and the interaction flow. |
+| [API documentation](./docs/api-documentation.md) | REST and AI inference API reference. |
+| [Roles and Responsibilities (Arabic)](./docs/roles-and-responsibilities-ar.md) | The roles document in Arabic. |
+| [Risk Assessment and Mitigation](./docs/risk-assessment-and-mitigation.md) | Risks, impact and mitigation. |
+| [KPIs and System Metrics](./docs/kpis-and-system-metrics.md) | KPI formulas and targets. |
+| [Review and Approval](./docs/review-and-approval.md) | Review and approval status. |
+| [Jury pitch notes](./jury_pitch_tips.md) | Talking points for the final presentation. |
+
 ---
 *Maintained by the Project Development Team under the supervision of Eng. Ahmed Abd Elhafez.*

@@ -10,10 +10,10 @@
 
 ## محتويات التوثيق (Table of Contents)
 يمكنك تصفح وثائق المشروع التفصيلية عبر الروابط التالية:
-1. 👥 [الأدوار والمسؤوليات (Roles and Responsibilities)](./docs/roles-and-responsibilities.md)
-2. ⚠️ [تقييم المخاطر واستراتيجيات التخفيف (Risk Assessment & Mitigation)](./docs/risk-assessment-and-mitigation.md)
-3. 📊 [مؤشرات الأداء الرئيسية (KPIs & Metrics)](./docs/kpis-and-system-metrics.md)
-4. ✅ [المراجعة والاعتماد (Review and Approval)](./docs/review-and-approval.md)
+1. 👥 [الأدوار والمسؤوليات (Roles and Responsibilities)](./roles-and-responsibilities-ar.md)
+2. ⚠️ [تقييم المخاطر واستراتيجيات التخفيف (Risk Assessment & Mitigation)](./risk-assessment-and-mitigation.md)
+3. 📊 [مؤشرات الأداء الرئيسية (KPIs & Metrics)](./kpis-and-system-metrics.md)
+4. ✅ [المراجعة والاعتماد (Review and Approval)](./review-and-approval.md)
 
 ---
 *المشروع تحت إشراف: م. أحمد عبد الحافظ | فريق العمل: Bug Busters1*

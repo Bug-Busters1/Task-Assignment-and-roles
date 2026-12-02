@@ -50,6 +50,6 @@ graph TD
 ---
 
 ## Navigation
-- [Back to Main README](../README.md)
-- [View Roles and Responsibilities](./roles-and-responsibilities.md)
-- [View Jury Pitch Tips](./jury-pitch-tips.md)
+- [Back to Main README](./README.md)
+- [View Roles and Responsibilities](./roles_and_responsibilities.md)
+- [View Jury Pitch Tips](./jury_pitch_tips.md)

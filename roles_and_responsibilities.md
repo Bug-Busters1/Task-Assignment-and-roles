@@ -88,6 +88,6 @@ This document outlines the professional roles, focus areas, key responsibilities
 ---
 
 ## Navigation
-- [Back to Main README](../README.md)
-- [View Team Architecture & RACI Matrix](./team-architecture.md)
-- [View Jury Pitch Tips](./jury-pitch-tips.md)
+- [Back to Main README](./README.md)
+- [View Team Architecture & RACI Matrix](./team_architecture_and_raci.md)
+- [View Jury Pitch Tips](./jury_pitch_tips.md)
