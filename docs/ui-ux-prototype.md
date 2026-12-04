@@ -22,7 +22,7 @@ The user interface (UI) and user experience (UX) for the QA Assistant System are
 
 1. **Automated Bug Reporting & AI Triage Input Form**
    * Fields: Bug Title, Description, Environment details, and Log file upload (.txt, .log).
-   * Real-Time Indicator: A dynamic prediction banner that activates as the user types, previewing preliminary AI severity and category suggestions.
+   * Real-Time Indicator: A  dynamic prediction banner that activates as the user types, previewing preliminary AI severity and category suggestions.
 
 2. **QA Dashboard & Visual Analytics**
    * Real-time Kanban board tracking bug lifecycle states (New, AI-Triaged, Confirmed, In-Progress, Resolved).
