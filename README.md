@@ -18,5 +18,13 @@ Documentation repository for the **QA Assistant System & Smart AI-Powered Bug Tr
 | [Review and Approval](./docs/review-and-approval.md) | Review and approval status. |
 | [Jury pitch notes](./jury_pitch_tips.md) | Talking points for the final presentation. |
 
+## Related repositories
+
+- [qa-ai-bug-triage](https://github.com/Bug-Busters1/qa-ai-bug-triage) - the MVP code and its setup guide (`README_MVP.md`).
+- [QA-KPIs](https://github.com/Bug-Busters1/QA-KPIs) - test plan, test-case register and the M3, M5 and M6 testing reports.
+- [System-Analysis-Design](https://github.com/Bug-Busters1/System-Analysis-Design) - system analysis, database design and API documentation.
+- [-Project-Plan](https://github.com/Bug-Busters1/-Project-Plan) - project plan, WBS and timeline.
+- [Risk-Assessment-and-Mitigation-Plan](https://github.com/Bug-Busters1/Risk-Assessment-and-Mitigation-Plan) - risk register and mitigation plan.
+
 ---
 *Maintained by the Project Development Team under the supervision of Eng. Ahmed Abd Elhafez.*
