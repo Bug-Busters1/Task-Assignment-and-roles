@@ -18,12 +18,27 @@ This build has none. Every endpoint answers without a token or a cookie, there a
 | POST | `/api/bugs/{bug_id}/review` | Records the reviewer's decision on the AI suggestion. |
 | PATCH | `/api/bugs/{bug_id}/status` | Changes the status of a bug. |
 | GET | `/api/stats` | Totals for the dashboard. |
+| GET | `/api/meta` | Demo mode and the field limits the form uses. |
+| GET | `/api/analytics?days=N` | Every series the dashboard charts draw. |
 
 ### GET /api/health
 
 ```json
 {"status": "ok"}
 ```
+
+### GET /api/meta
+
+What the UI needs at start-up: whether the API is in read-only demo mode, and the field limits it enforces. The form reads the limits from here instead of keeping its own copy.
+
+```json
+{
+  "demo_mode": false,
+  "limits": {"title": 200, "description": 5000, "steps": 5000, "expected": 5000, "actual": 5000, "environment": 200, "reporter": 100}
+}
+```
+
+`demo_mode` is `true` when the API was started with `DEMO_MODE` set; every write then returns `403` and the UI shows a read-only banner.
 
 ### POST /api/triage/preview
 
@@ -122,7 +137,91 @@ Body `{"status": "Resolved"}`, with `Open`, `Resolved` or `Closed`. Any of the t
 }
 ```
 
-`acceptance_rate` is accepted divided by reviewed, as a percentage rounded to one decimal place, and is `null` when nothing has been reviewed. `by_severity` and `by_category` count the reviewer's value where one exists and the AI value otherwise. The endpoint returns the numbers; the build draws no charts from them.
+`acceptance_rate` is accepted divided by reviewed, as a percentage rounded to one decimal place, and is `null` when nothing has been reviewed. `by_severity` and `by_category` count the reviewer's value where one exists and the AI value otherwise. The dashboard charts read `GET /api/analytics`, not this endpoint.
+
+### GET /api/analytics?days=N
+
+Every series the dashboard draws, in one response. `days` sets the window for the created-over-time series: the default is 30 and the accepted range is 7 to 365 (the UI offers 7, 30 and 90); anything outside the range returns `422`. Response captured on 4 December 2026 with `days=7`:
+
+```json
+{
+  "generated_at": "2026-12-04T00:21:49.647964+00:00",
+  "total": 3,
+  "status": [{"key": "Open", "count": 2}, {"key": "Resolved", "count": 1}, {"key": "Closed", "count": 0}],
+  "severity": [{"key": "Critical", "count": 1}, {"key": "High", "count": 0}, {"key": "Medium", "count": 0}, {"key": "Low", "count": 2}],
+  "priority": [{"key": "P1", "count": 1}, {"key": "P2", "count": 0}, {"key": "P3", "count": 0}, {"key": "P4", "count": 2}],
+  "category": [
+    {"key": "Functional", "count": 1},
+    {"key": "API", "count": 0},
+    {"key": "Security", "count": 0},
+    {"key": "Performance", "count": 0},
+    {"key": "UI/UX", "count": 0},
+    {"key": "Compatibility", "count": 1},
+    {"key": "Localization", "count": 0},
+    {"key": "Deployment", "count": 1}
+  ],
+  "review_funnel": {"total": 3, "pending": 0, "accepted": 2, "edited": 1, "reviewed": 3, "acceptance_rate": 66.7},
+  "created_over_time": {
+    "days": 7,
+    "start": "2026-11-28",
+    "end": "2026-12-04",
+    "in_window": 3,
+    "outside_window": 0,
+    "series": [
+      {"date": "2026-11-28", "count": 0},
+      {"date": "2026-11-29", "count": 0},
+      {"date": "2026-11-30", "count": 0},
+      {"date": "2026-12-01", "count": 0},
+      {"date": "2026-12-02", "count": 0},
+      {"date": "2026-12-03", "count": 0},
+      {"date": "2026-12-04", "count": 3}
+    ]
+  },
+  "severity_agreement": {
+    "reviewed": 3,
+    "agreed": 3,
+    "rate": 100.0,
+    "field_rates": {"severity": 100.0, "priority": 100.0, "category": 66.7},
+    "labels": ["Critical", "High", "Medium", "Low"],
+    "matrix": [{"ai": "Critical", "human": [1, 0, 0, 0]}, {"ai": "High", "human": [0, 0, 0, 0]}, {"ai": "Medium", "human": [0, 0, 0, 0]}, {"ai": "Low", "human": [0, 0, 0, 2]}]
+  },
+  "confidence": {
+    "count": 3,
+    "average": 0.44,
+    "median": 0.43,
+    "buckets": [
+      {"label": "0–10%", "min": 0.0, "max": 0.1, "total": 0, "pending": 0, "accepted": 0, "edited": 0},
+      {"label": "10–20%", "min": 0.1, "max": 0.2, "total": 0, "pending": 0, "accepted": 0, "edited": 0},
+      {"label": "20–30%", "min": 0.2, "max": 0.3, "total": 0, "pending": 0, "accepted": 0, "edited": 0},
+      {"label": "30–40%", "min": 0.3, "max": 0.4, "total": 0, "pending": 0, "accepted": 0, "edited": 0},
+      {"label": "40–50%", "min": 0.4, "max": 0.5, "total": 3, "pending": 0, "accepted": 2, "edited": 1},
+      {"label": "50–60%", "min": 0.5, "max": 0.6, "total": 0, "pending": 0, "accepted": 0, "edited": 0},
+      {"label": "60–70%", "min": 0.6, "max": 0.7, "total": 0, "pending": 0, "accepted": 0, "edited": 0},
+      {"label": "70–80%", "min": 0.7, "max": 0.8, "total": 0, "pending": 0, "accepted": 0, "edited": 0},
+      {"label": "80–90%", "min": 0.8, "max": 0.9, "total": 0, "pending": 0, "accepted": 0, "edited": 0},
+      {"label": "90–100%", "min": 0.9, "max": 1.0, "total": 0, "pending": 0, "accepted": 0, "edited": 0}
+    ]
+  },
+  "duplicates": {
+    "total": 3,
+    "flagged": 1,
+    "not_flagged": 2,
+    "flag_rate": 33.3,
+    "links": 1,
+    "threshold": 0.45,
+    "score_buckets": [
+      {"label": "0–50%", "min": 0.0, "max": 0.5, "count": 0},
+      {"label": "50–60%", "min": 0.5, "max": 0.6, "count": 0},
+      {"label": "60–70%", "min": 0.6, "max": 0.7, "count": 1},
+      {"label": "70–80%", "min": 0.7, "max": 0.8, "count": 0},
+      {"label": "80–90%", "min": 0.8, "max": 0.9, "count": 0},
+      {"label": "90–100%", "min": 0.9, "max": 1.0, "count": 0}
+    ]
+  }
+}
+```
+
+`status`, `severity`, `priority` and `category` always list every key, including the ones with a count of 0, so the charts keep a stable order. `created_over_time` counts bugs by UTC date inside the window and says how many fall outside it. `review_funnel` uses the same rule as `GET /api/stats`: the reviewer's value where one exists, the AI value otherwise. `severity_agreement` compares the AI severity, priority and category with the human decision on each reviewed bug. `confidence` buckets the AI confidence scores by review outcome, and `duplicates` counts the bugs flagged as possible duplicates and how their best score is spread.
 
 ## Errors
 
@@ -136,4 +235,4 @@ A missing bug returns `404` with `{"detail": "Bug not found"}`. An unknown route
 
 ## What the API does not do
 
-No authentication, no roles, no pagination, no edit or delete of a bug, no test-case module and no chart endpoints. The AI suggestion runs locally in the same process; the optional LLM hook does nothing unless `LLM_API_KEY` is set.
+No authentication, no roles, no pagination, no edit or delete of a bug and no test-case module. The chart data comes from `GET /api/analytics`; the charts themselves are drawn in the browser. The AI suggestion runs locally in the same process; the optional LLM hook does nothing unless `LLM_API_KEY` is set.
