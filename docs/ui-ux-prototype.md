@@ -1,6 +1,8 @@
 # 🎨 UI/UX Prototype Architecture & Interactive Flows
 **Project:** QA Assistant System & Smart AI-Powered Bug Triage
 
+> **Note (4 December 2026):** this is the original UI/UX design plan from M3. The interface that was actually built is described in [`qa-ai-bug-triage/README_MVP.md`](https://github.com/Bug-Busters1/qa-ai-bug-triage/blob/main/README_MVP.md): it uses plain CSS, not Tailwind, and the sign-in, test-case and user-management screens below are designed but not implemented in the MVP.
+
 ---
 
 ## 1. Prototype Overview & Design System
